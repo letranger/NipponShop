@@ -1,0 +1,8 @@
+node_modules
+data
+.git
+.gitignore
+*.log
+.DS_Store
+# .env 不打包進 image(改由 docker-compose env_file 於執行時注入)
+.env

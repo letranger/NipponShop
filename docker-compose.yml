@@ -1,0 +1,13 @@
+services:
+  nipponshop:
+    build: .
+    container_name: nipponshop
+    restart: unless-stopped
+    ports:
+      # 對外只給反向代理用,NAS 內部 3000;若 3000 被占用改左邊那個
+      - "3000:3000"
+    env_file:
+      - .env
+    volumes:
+      # SQLite 資料庫存在 NAS 上,容器重建也不會掉
+      - ./data:/app/data

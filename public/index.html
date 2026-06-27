@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NipponShop</title>
+  <link rel="stylesheet" href="/style.css">
+  <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1 id="home-btn">NipponShop</h1>
+      <span class="country-chip">🇯🇵 日本代購・檔期現貨</span>
+    </div>
+    <div class="topbar-right">
+      <button id="orders-btn" class="link-btn" hidden>我的訂單</button>
+      <button id="login-btn" class="btn-login" hidden>使用 LINE 登入</button>
+      <span id="user-chip" class="chip" hidden></span>
+    </div>
+  </header>
+
+  <main id="main">
+    <p id="status" class="status">載入中…</p>
+
+    <!-- 檔期商品 -->
+    <section id="view-campaign" class="view" hidden>
+      <div class="hero">
+        <h2 id="c-title"></h2>
+        <p id="c-desc" class="muted"></p>
+      </div>
+      <ul id="products" class="grid"></ul>
+
+      <!-- 下期商品預告 -->
+      <div id="preview-wrap" class="preview-wrap" hidden>
+        <div class="section-head">
+          <span class="next-chip">🔜 下期商品預告</span>
+          <span class="muted small">敬請期待,下期開賣</span>
+        </div>
+        <ul id="preview-products" class="grid"></ul>
+      </div>
+    </section>
+
+    <!-- 商品介紹 -->
+    <section id="view-product" class="view" hidden>
+      <button class="back" data-go="campaign">← 回商品列表</button>
+      <div class="detail">
+        <div class="detail-img"><img id="d-img" alt=""></div>
+        <div class="detail-info">
+          <span class="country-chip">🇯🇵 日本代購</span>
+          <h2 id="d-name"></h2>
+          <div id="d-price" class="detail-price"></div>
+          <p id="d-desc" class="muted"></p>
+          <div class="detail-buy">
+            <div class="stepper">
+              <button class="step" id="d-dec">−</button>
+              <span class="qty" id="d-qty">1</span>
+              <button class="step" id="d-inc">+</button>
+            </div>
+            <button class="btn-primary" id="d-add">加入購物車</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 結帳 -->
+    <section id="view-checkout" class="view" hidden>
+      <button class="back" data-go="campaign">← 回商品</button>
+      <div class="checkout-head">
+        <h2>確認訂單</h2>
+        <button id="clear-cart" class="link-btn" hidden>清空</button>
+      </div>
+      <ul id="checkout-items" class="summary-list"></ul>
+      <div class="summary-breakdown">
+        <div class="sb-row"><span>商品小計</span><span id="sum-subtotal">NT$ 0</span></div>
+        <div class="sb-row"><span>國內運費 <small id="sum-ship-note" class="muted"></small></span><span id="sum-shipping">—</span></div>
+        <div class="sb-row sb-total"><span>應付合計</span><strong id="checkout-total">NT$ 0</strong></div>
+      </div>
+
+      <form id="checkout-form" class="form">
+        <label>收件人姓名 *<input name="name" required></label>
+        <label>聯絡電話 *<input name="phone" required inputmode="tel"></label>
+        <label>取貨方式
+          <select name="shipMethod">
+            <option value="宅配">宅配到府</option>
+            <option value="超商取貨">超商取貨</option>
+            <option value="面交">面交</option>
+          </select>
+        </label>
+        <label>收件地址 / 門市<input name="address"></label>
+        <label>備註<textarea name="note" rows="2"></textarea></label>
+        <button type="submit" class="btn-primary">送出訂單</button>
+      </form>
+    </section>
+
+    <!-- 完成 -->
+    <section id="view-confirm" class="view" hidden>
+      <div class="confirm-box">
+        <div class="confirm-icon">✓</div>
+        <h2>訂單已成立</h2>
+        <p class="muted">訂單編號 <strong id="confirm-no"></strong></p>
+        <div class="pay-card">
+          <div class="pay-breakdown">
+            <div><span>商品小計</span><span id="confirm-subtotal"></span></div>
+            <div><span>國內運費</span><span id="confirm-shipping"></span></div>
+          </div>
+          <div class="pay-amount">應付金額 <strong id="confirm-total"></strong></div>
+          <dl class="pay-info">
+            <dt>銀行</dt><dd id="pay-bank"></dd>
+            <dt>帳號</dt><dd id="pay-account"></dd>
+            <dt>戶名</dt><dd id="pay-name"></dd>
+          </dl>
+          <p class="muted small">完成匯款後,請填入帳號後五碼以利對帳:</p>
+          <form id="report-form" class="report-row">
+            <input name="last5" inputmode="numeric" maxlength="5" placeholder="後五碼">
+            <button type="submit" class="btn-primary">回報匯款</button>
+          </form>
+        </div>
+        <button class="link-btn" data-go="orders">查看我的訂單 →</button>
+      </div>
+    </section>
+
+    <!-- 我的訂單 -->
+    <section id="view-orders" class="view" hidden>
+      <button class="back" data-go="campaign">← 回商品</button>
+      <h2>我的訂單</h2>
+      <div id="orders-list"></div>
+    </section>
+  </main>
+
+  <!-- 底部結帳列(在商品頁時顯示) -->
+  <div id="cart-bar" class="cart-bar" hidden>
+    <div class="cart-icon">🛒</div>
+    <div class="cart-bar-info">
+      <div id="cart-summary" class="cart-summary">尚未選購商品</div>
+      <div class="cart-bar-total"><span id="cart-count" class="cart-count">0</span> 件 · 合計 <strong id="cart-total">NT$ 0</strong></div>
+    </div>
+    <button id="checkout-btn" class="btn-primary" disabled>前往結帳</button>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
